@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "zero-trust-azure",
+    "title": "Mettre en place une architecture Zero Trust sur Microsoft Azure : guide complet",
+    "date": "2025-03-15",
+    "author": "Steven Petit",
+    "category": "Sécurité",
+    "tags": ["Zero Trust", "Azure", "Entra ID", "Sentinel", "Defender"],
+    "excerpt": "Le modèle Zero Trust repose sur un principe simple : ne jamais faire confiance, toujours vérifier. Découvrez comment implémenter cette architecture sur Azure étape par étape.",
+    "readtime": 12,
+    "featured": true,
+    "banner": "banner-security"
+  },
+  {
+    "slug": "landing-zone-bicep",
+    "title": "Déployer une Landing Zone Azure avec Bicep en 30 minutes",
+    "date": "2025-02-28",
+    "author": "Steven Petit",
+    "category": "Azure",
+    "tags": ["Azure", "Bicep", "Landing Zone", "CAF", "IaC"],
+    "excerpt": "Automatisez le déploiement d'une Landing Zone conforme au Cloud Adoption Framework à l'aide de templates Bicep, management groups et Azure Policy.",
+    "readtime": 8,
+    "featured": false,
+    "banner": "banner-azure"
+  },
+  {
+    "slug": "conditional-access-entra",
+    "title": "Configurer les Conditional Access Policies dans Entra ID",
+    "date": "2025-02-14",
+    "author": "Steven Petit",
+    "category": "Sécurité",
+    "tags": ["Entra ID", "Conditional Access", "MFA", "Zero Trust"],
+    "excerpt": "Guide pratique pour sécuriser les accès à vos applications M365 avec les accès conditionnels : MFA, conformité des appareils, localisation et risques d'identité.",
+    "readtime": 10,
+    "featured": false,
+    "banner": "banner-security"
+  },
+  {
+    "slug": "migration-exchange-online",
+    "title": "Migration Exchange Online : éviter les pièges classiques",
+    "date": "2025-02-03",
+    "author": "Steven Petit",
+    "category": "Microsoft 365",
+    "tags": ["Exchange Online", "Migration", "Microsoft 365"],
+    "excerpt": "Retour d'expérience sur les migrations de messagerie vers Exchange Online : cutover, hybride ou IMAP — comment choisir et sécuriser la coupure.",
+    "readtime": 7,
+    "featured": false,
+    "banner": "banner-m365"
+  },
+  {
+    "slug": "autopilot-intune-deploiement",
+    "title": "Autopilot + Intune : déployer 500 postes sans toucher à un seul",
+    "date": "2025-01-20",
+    "author": "Steven Petit",
+    "category": "Intune",
+    "tags": ["Intune", "Autopilot", "Windows", "MDM"],
+    "excerpt": "Comment orchestrer le provisionnement automatique des postes Windows avec Windows Autopilot et Intune, du profil de déploiement jusqu'à l'ESP.",
+    "readtime": 9,
+    "featured": false,
+    "banner": "banner-intune"
+  },
+  {
+    "slug": "gouvernance-microsoft-teams",
+    "title": "Gouvernance Microsoft Teams : structurer sans brider",
+    "date": "2025-01-08",
+    "author": "Steven Petit",
+    "category": "Microsoft 365",
+    "tags": ["Teams", "Gouvernance", "DLP", "Microsoft 365"],
+    "excerpt": "Politiques de création d'équipes, nommage, expiration, DLP et sensibilité — comment gouverner Teams à grande échelle sans frustrer les utilisateurs.",
+    "readtime": 6,
+    "featured": false,
+    "banner": "banner-teams"
+  },
+  {
+    "slug": "microsoft-fabric-analytics",
+    "title": "Microsoft Fabric : premier projet Analytics de A à Z",
+    "date": "2024-12-22",
+    "author": "Steven Petit",
+    "category": "Data & Analytics",
+    "tags": ["Microsoft Fabric", "Power BI", "Lakehouse", "Analytics"],
+    "excerpt": "Introduction à Microsoft Fabric : Lakehouse, Dataflow Gen2, Semantic Model et rapport Power BI — construire un pipeline analytique complet sur la plateforme unifiée.",
+    "readtime": 11,
+    "featured": false,
+    "banner": "banner-fabric"
+  }
+]

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — Steven Petit · Expert Microsoft 365 & Azure</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ms-blue:#0078d4; --ms-blue-dark:#005a9e; --ms-blue-light:#2899f5;
+  --ms-cyan:#00b7c3; --ms-teams:#6264a7; --ms-purple:#8661c5;
+  --bg:#f3f2f1; --surface:#fff; --stroke:#edebe9; --stroke-strong:#c8c6c4;
+  --text-primary:#201f1e; --text-secondary:#605e5c; --text-tertiary:#a19f9d;
+}
+html { scroll-behavior: smooth; }
+body { font-family:'Segoe UI',-apple-system,system-ui,sans-serif; background:var(--bg); color:var(--text-primary); font-size:14px; }
+::-webkit-scrollbar{width:4px} ::-webkit-scrollbar-thumb{background:var(--ms-blue);border-radius:2px}
+
+/* TOPBAR */
+.topbar { position:fixed;top:0;left:0;right:0;z-index:100;height:48px;background:rgba(255,255,255,0.92);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--stroke);display:flex;align-items:center;padding:0 24px;gap:16px; }
+.topbar-logo { display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0; }
+.ms-sq{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:18px;height:18px}
+.ms-sq span{display:block;border-radius:1px}
+.sq1{background:#f25022}.sq2{background:#7fba00}.sq3{background:#00a4ef}.sq4{background:#ffb900}
+.topbar-brand{font-size:12px;font-weight:600;color:var(--text-primary)}
+.topbar-brand em{color:var(--ms-blue);font-style:normal}
+.topbar-nav{display:flex;align-items:center;gap:2px;flex:1}
+.topbar-nav a{display:flex;align-items:center;height:36px;padding:0 12px;font-size:12px;color:var(--text-secondary);text-decoration:none;border-radius:4px;transition:background .1s,color .1s;white-space:nowrap}
+.topbar-nav a:hover{background:rgba(0,0,0,.05);color:var(--text-primary)}
+.topbar-nav a.active{color:var(--ms-blue);font-weight:600}
+.topbar-cta{flex-shrink:0;background:var(--ms-blue);color:#fff!important;height:32px;padding:0 16px;border-radius:2px;font-size:12px;font-weight:600;display:flex;align-items:center;text-decoration:none;transition:background .15s}
+.topbar-cta:hover{background:var(--ms-blue-dark)!important}
+
+/* HERO */
+.blog-hero {
+  background:linear-gradient(135deg,#062b5b 0%,#0078d4 60%,#00b7c3 100%);
+  padding:4rem 0 3rem; margin-top:48px; position:relative; overflow:hidden;
+}
+.blog-hero::before {
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+.hero-inner { max-width:1100px;margin:0 auto;padding:0 40px;position:relative;z-index:1; }
+.hero-eyebrow { font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:10px; }
+.hero-title { font-size:clamp(1.8rem,3.5vw,3rem);font-weight:700;color:#fff;margin-bottom:12px; }
+.hero-title strong { color:#7dd3fc; }
+.hero-desc { font-size:14px;line-height:1.75;color:rgba(255,255,255,.75);max-width:520px;margin-bottom:24px; }
+.hero-stats { display:flex;gap:32px; }
+.hstat-num{font-size:1.6rem;font-weight:700;color:#fff;line-height:1}
+.hstat-label{font-size:11px;color:rgba(255,255,255,.6);margin-top:2px}
+
+/* MAIN */
+.page-body { max-width:1100px;margin:0 auto;padding:40px 40px 80px; }
+
+/* FILTERS */
+.filters {
+  display:flex;align-items:center;gap:8px;margin-bottom:28px;flex-wrap:wrap;
+}
+.filter-label { font-size:12px;font-weight:600;color:var(--text-secondary);margin-right:4px; }
+.filter-btn {
+  padding:5px 12px;border-radius:2px;border:1px solid var(--stroke-strong);
+  font-size:12px;font-weight:500;background:var(--surface);color:var(--text-secondary);
+  cursor:pointer;transition:all .15s;
+}
+.filter-btn:hover { border-color:var(--ms-blue);color:var(--ms-blue); }
+.filter-btn.active { background:var(--ms-blue);color:#fff;border-color:var(--ms-blue); }
+.filter-sep { width:1px;height:18px;background:var(--stroke-strong);margin:0 4px; }
+.search-box {
+  margin-left:auto;display:flex;align-items:center;gap:0;
+  border:1px solid var(--stroke-strong);border-radius:2px;overflow:hidden;
+  background:var(--surface);
+}
+.search-icon { padding:0 10px;color:var(--text-tertiary);font-size:13px; }
+.search-input {
+  border:none;outline:none;font-family:inherit;font-size:12px;
+  padding:6px 10px 6px 0;background:transparent;color:var(--text-primary);
+  min-width:180px;
+}
+.search-input::placeholder{color:var(--text-tertiary)}
+
+/* FEATURED */
+.featured-article {
+  background:var(--surface);border:1px solid var(--stroke);border-radius:4px;
+  display:grid;grid-template-columns:320px 1fr;overflow:hidden;
+  margin-bottom:28px;transition:box-shadow .2s;cursor:pointer;
+  text-decoration:none;color:inherit;
+}
+.featured-article:hover{box-shadow:0 4px 20px rgba(0,120,212,.12)}
+.featured-banner {
+  background:linear-gradient(135deg,#1b1b3a 0%,#6264a7 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;min-height:220px;position:relative;overflow:hidden;
+}
+.featured-banner::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:30px 30px}
+.featured-body { padding:28px 32px;display:flex;flex-direction:column;justify-content:center; }
+.featured-tag { display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ms-blue);margin-bottom:8px; }
+.featured-tag::before{content:'★';font-size:9px}
+.featured-title { font-size:1.25rem;font-weight:700;line-height:1.3;margin-bottom:10px; }
+.featured-excerpt { font-size:13px;line-height:1.7;color:var(--text-secondary);margin-bottom:16px; }
+.featured-meta { display:flex;align-items:center;justify-content:space-between; }
+
+/* ARTICLE GRID */
+.articles-header { display:flex;align-items:center;justify-content:space-between;margin-bottom:14px; }
+.articles-count { font-size:12px;color:var(--text-tertiary); }
+.articles-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:16px; }
+
+.article-card {
+  background:var(--surface);border:1px solid var(--stroke);border-radius:4px;
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:box-shadow .2s,transform .2s;text-decoration:none;color:inherit;
+}
+.article-card:hover{box-shadow:0 4px 20px rgba(0,120,212,.1);transform:translateY(-2px)}
+
+.card-banner {
+  height:120px;display:flex;align-items:center;justify-content:center;
+  font-size:2rem;position:relative;
+}
+.banner-azure   {background:linear-gradient(135deg,#062b5b,#0078d4)}
+.banner-security{background:linear-gradient(135deg,#1b1b3a,#6264a7)}
+.banner-m365    {background:linear-gradient(135deg,#063a5c,#00b7c3)}
+.banner-intune  {background:linear-gradient(135deg,#003d6b,#2899f5)}
+.banner-teams   {background:linear-gradient(135deg,#2d2d6b,#7b83eb)}
+.banner-fabric  {background:linear-gradient(135deg,#3b0070,#8661c5)}
+
+.card-tag {
+  position:absolute;top:10px;right:10px;z-index:1;
+  font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
+  color:#fff;padding:2px 8px;border-radius:2px;
+}
+
+.card-body { padding:14px 16px;flex:1;display:flex;flex-direction:column; }
+.card-meta { display:flex;align-items:center;gap:8px;margin-bottom:6px; }
+.card-date { font-size:11px;color:var(--text-tertiary); }
+.card-dot  { width:3px;height:3px;border-radius:50%;background:var(--text-tertiary); }
+.card-time { font-size:11px;color:var(--text-tertiary); }
+.card-title { font-size:13px;font-weight:600;line-height:1.4;flex:1;margin-bottom:8px; }
+.card-excerpt { font-size:12px;line-height:1.6;color:var(--text-secondary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden; }
+
+.card-footer { padding:10px 16px;border-top:1px solid var(--stroke);display:flex;align-items:center;justify-content:space-between; }
+.card-author { display:flex;align-items:center;gap:6px; }
+.card-avatar { width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#0078d4,#00b7c3);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff; }
+.card-author-name { font-size:11px;font-weight:600;color:var(--text-secondary); }
+.card-read { font-size:11px;font-weight:600;color:var(--ms-blue); }
+
+/* Empty state */
+.empty-state { text-align:center;padding:60px 20px;color:var(--text-secondary); }
+.empty-state strong { display:block;margin-bottom:6px;color:var(--text-primary); }
+
+/* NEWSLETTER CTA */
+.newsletter-cta {
+  margin-top:40px;
+  background:linear-gradient(135deg,#062b5b 0%,#0078d4 100%);
+  border-radius:4px;padding:32px 40px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.nl-text strong { display:block;font-size:1rem;font-weight:700;color:#fff;margin-bottom:4px; }
+.nl-text p { font-size:13px;color:rgba(255,255,255,.7); }
+.nl-action { display:flex;align-items:center;gap:10px;flex-shrink:0; }
+.nl-btn {
+  display:inline-flex;align-items:center;gap:6px;
+  background:#fff;color:var(--ms-blue);padding:9px 20px;
+  border-radius:2px;font-size:12px;font-weight:700;
+  text-decoration:none;transition:background .15s;white-space:nowrap;
+}
+.nl-btn:hover{background:#e8f3fc}
+
+/* FOOTER */
+footer{background:#201f1e;color:rgba(255,255,255,.4);padding:20px 40px;display:flex;align-items:center;justify-content:space-between}
+.footer-brand{display:flex;align-items:center;gap:8px}
+.footer-brand span{font-size:12px;color:rgba(255,255,255,.7);font-weight:600}
+.footer-copy{font-size:11px}
+.footer-link{font-size:11px;color:rgba(255,255,255,.4);text-decoration:none}
+.footer-link:hover{color:#2899f5}
+
+/* Fade in */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.fade-in{animation:fadeUp .5s ease both}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="topbar-logo" href="../index.html">
+    <div class="ms-sq"><span class="sq1"></span><span class="sq2"></span><span class="sq3"></span><span class="sq4"></span></div>
+    <span class="topbar-brand">Steven <em>Petit</em></span>
+  </a>
+  <nav class="topbar-nav">
+    <a href="../index.html#expertise">Expertise</a>
+    <a href="../index.html#services">Services</a>
+    <a href="../index.html#certs">Certifications</a>
+    <a href="../index.html#approach">Approche</a>
+    <a href="index.html" class="active">Blog</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+  <a href="../index.html#contact" class="topbar-cta">Me contacter</a>
+</div>
+
+<!-- HERO -->
+<div class="blog-hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Blog & Ressources</div>
+    <h1 class="hero-title">Articles & <strong>Tutoriels Microsoft</strong></h1>
+    <p class="hero-desc">Retours d'expérience, guides techniques et actualités sur l'écosystème Microsoft 365, Azure, la sécurité et la gouvernance cloud.</p>
+    <div class="hero-stats" id="hero-stats">
+      <div><div class="hstat-num" id="stat-articles">—</div><div class="hstat-label">Articles publiés</div></div>
+      <div><div class="hstat-num" id="stat-categories">—</div><div class="hstat-label">Catégories</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page-body">
+
+  <!-- FILTERS & SEARCH -->
+  <div class="filters" id="filters-bar">
+    <span class="filter-label">Filtrer :</span>
+    <button class="filter-btn active" data-cat="all">Tous</button>
+    <div class="filter-sep"></div>
+    <!-- category buttons injected by JS -->
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" type="text" id="search-input" placeholder="Rechercher un article...">
+    </div>
+  </div>
+
+  <!-- FEATURED -->
+  <a class="featured-article" id="featured-article" href="#">
+    <div class="featured-banner" id="featured-banner">☁️</div>
+    <div class="featured-body">
+      <div class="featured-tag">Article à la une</div>
+      <div class="featured-title" id="featured-title">Chargement...</div>
+      <p class="featured-excerpt" id="featured-excerpt"></p>
+      <div class="featured-meta">
+        <div class="card-meta">
+          <span class="card-date" id="featured-date"></span>
+          <span class="card-dot"></span>
+          <span class="card-time" id="featured-time"></span>
+        </div>
+        <span style="font-size:12px;font-weight:600;color:var(--ms-blue)">Lire l'article →</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- ARTICLE GRID -->
+  <div class="articles-header">
+    <span class="articles-count" id="articles-count"></span>
+  </div>
+  <div class="articles-grid" id="articles-grid"></div>
+
+  <div class="empty-state" id="empty-state" style="display:none">
+    <strong>Aucun article trouvé</strong>
+    <span>Essayez un autre filtre ou terme de recherche.</span>
+  </div>
+
+  <!-- NEWSLETTER CTA -->
+  <div class="newsletter-cta">
+    <div class="nl-text">
+      <strong>Ne manquez aucun article</strong>
+      <p>Suivez-moi sur LinkedIn pour être notifié dès qu'un nouvel article est publié.</p>
+    </div>
+    <div class="nl-action">
+      <a href="https://linkedin.com/in/steven-petit" target="_blank" class="nl-btn">💼 Suivre sur LinkedIn</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-brand">
+    <div class="ms-sq"><span class="sq1"></span><span class="sq2"></span><span class="sq3"></span><span class="sq4"></span></div>
+    <span>Steven Petit</span>
+  </div>
+  <span class="footer-copy">© 2025 Steven Petit — Architecte Modern Work & Sécurité</span>
+  <a href="../index.html" class="footer-link">← Retour au site</a>
+</footer>
+
+<script>
+const bannerClass = { 'Sécurité':'banner-security','Azure':'banner-azure','Microsoft 365':'banner-m365','Intune':'banner-intune','Data & Analytics':'banner-fabric' };
+const bannerEmoji = { 'Sécurité':'🛡️','Azure':'☁️','Microsoft 365':'🏢','Intune':'💻','Data & Analytics':'📊' };
+
+function formatDate(str) {
+  return new Date(str).toLocaleDateString('fr-FR', { day:'numeric', month:'short', year:'numeric' });
+}
+
+let allPosts = [];
+let activeFilter = 'all';
+
+async function init() {
+  const res = await fetch('posts.json');
+  allPosts = await res.json();
+
+  // Stats
+  document.getElementById('stat-articles').textContent = allPosts.length;
+  const cats = [...new Set(allPosts.map(p => p.category))];
+  document.getElementById('stat-categories').textContent = cats.length;
+
+  // Category filters
+  const bar = document.getElementById('filters-bar');
+  const sep = bar.querySelector('.filter-sep');
+  cats.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn';
+    btn.dataset.cat = cat;
+    btn.textContent = cat;
+    bar.insertBefore(btn, sep.nextSibling);
+  });
+
+  // Filter click
+  bar.addEventListener('click', e => {
+    if (!e.target.matches('.filter-btn')) return;
+    bar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    activeFilter = e.target.dataset.cat;
+    render();
+  });
+
+  // Search
+  document.getElementById('search-input').addEventListener('input', render);
+
+  // Featured
+  const featured = allPosts.find(p => p.featured) || allPosts[0];
+  if (featured) {
+    document.getElementById('featured-article').href = 'article.html?slug=' + featured.slug;
+    document.getElementById('featured-title').textContent = featured.title;
+    document.getElementById('featured-excerpt').textContent = featured.excerpt;
+    document.getElementById('featured-date').textContent = formatDate(featured.date);
+    document.getElementById('featured-time').textContent = '⏱ ' + featured.readtime + ' min de lecture';
+    const fb = document.getElementById('featured-banner');
+    fb.className = 'featured-banner ' + (bannerClass[featured.category] || '');
+    fb.textContent = bannerEmoji[featured.category] || '📄';
+  }
+
+  render();
+}
+
+function render() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const filtered = allPosts.filter(p => {
+    if (p.featured) return false; // featured shown separately
+    const matchCat = activeFilter === 'all' || p.category === activeFilter;
+    const matchQ = !q || p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  const grid = document.getElementById('articles-grid');
+  const empty = document.getElementById('empty-state');
+  const count = document.getElementById('articles-count');
+
+  count.textContent = filtered.length + ' article' + (filtered.length !== 1 ? 's' : '');
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  grid.innerHTML = filtered.map((p, i) => `
+    <a class="article-card fade-in" href="article.html?slug=${p.slug}" style="animation-delay:${i*60}ms">
+      <div class="card-banner ${bannerClass[p.category] || 'banner-azure'}">
+        <span class="card-tag">${p.category}</span>
+        ${bannerEmoji[p.category] || '📄'}
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-date">${formatDate(p.date)}</span>
+          <span class="card-dot"></span>
+          <span class="card-time">${p.readtime} min</span>
+        </div>
+        <div class="card-title">${p.title}</div>
+        <div class="card-excerpt">${p.excerpt}</div>
+      </div>
+      <div class="card-footer">
+        <div class="card-author">
+          <div class="card-avatar">SP</div>
+          <span class="card-author-name">${p.author}</span>
+        </div>
+        <span class="card-read">Lire →</span>
+      </div>
+    </a>
+  `).join('');
+}
+
+init();
+</script>
+</body>
+</html>

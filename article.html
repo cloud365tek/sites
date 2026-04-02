@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Article — Steven Petit</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ms-blue:       #0078d4;
+  --ms-blue-dark:  #005a9e;
+  --ms-blue-light: #2899f5;
+  --ms-cyan:       #00b7c3;
+  --bg:            #f3f2f1;
+  --surface:       #ffffff;
+  --stroke:        #edebe9;
+  --stroke-strong: #c8c6c4;
+  --text-primary:  #201f1e;
+  --text-secondary:#605e5c;
+  --text-tertiary: #a19f9d;
+  --code-bg:       #1e1e1e;
+  --code-text:     #d4d4d4;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI', -apple-system, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--ms-blue); border-radius: 2px; }
+
+/* ── TOPBAR ── */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 48px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--stroke);
+  display: flex; align-items: center; padding: 0 24px; gap: 16px;
+}
+.topbar-logo {
+  display: flex; align-items: center; gap: 8px;
+  text-decoration: none; flex-shrink: 0;
+}
+.ms-sq { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 18px; height: 18px; }
+.ms-sq span { display: block; border-radius: 1px; }
+.sq1{background:#f25022} .sq2{background:#7fba00} .sq3{background:#00a4ef} .sq4{background:#ffb900}
+.topbar-brand { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+.topbar-brand em { color: var(--ms-blue); font-style: normal; }
+.topbar-sep { color: var(--text-tertiary); font-size: 12px; }
+.topbar-breadcrumb { font-size: 12px; color: var(--text-secondary); }
+.topbar-breadcrumb a { color: var(--ms-blue); text-decoration: none; }
+.topbar-breadcrumb a:hover { text-decoration: underline; }
+.back-btn {
+  margin-left: auto;
+  display: flex; align-items: center; gap: 5px;
+  font-size: 12px; font-weight: 600; color: var(--text-secondary);
+  text-decoration: none; padding: 5px 12px;
+  border: 1px solid var(--stroke-strong); border-radius: 2px;
+  transition: background 0.15s, color 0.15s;
+  flex-shrink: 0;
+}
+.back-btn:hover { background: var(--ms-blue); color: white; border-color: var(--ms-blue); }
+
+/* ── LAYOUT ── */
+.page { padding-top: 48px; min-height: 100vh; }
+
+/* ── HERO BANNER ── */
+.article-hero {
+  background: linear-gradient(135deg, #062b5b 0%, #0078d4 60%, #00b7c3 100%);
+  padding: 4rem 0 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.article-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.hero-inner {
+  max-width: 800px; margin: 0 auto; padding: 0 32px;
+  position: relative; z-index: 1;
+}
+.article-category {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff; padding: 3px 10px; border-radius: 2px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; margin-bottom: 16px;
+}
+.article-title {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 700; line-height: 1.25;
+  color: #fff; margin-bottom: 16px;
+}
+.article-meta {
+  display: flex; align-items: center; gap: 12px;
+  flex-wrap: wrap;
+}
+.article-meta-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 12px; color: rgba(255,255,255,0.75);
+}
+.meta-dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.4); }
+.article-tags {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px;
+}
+.article-tag {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.85);
+  padding: 2px 8px; border-radius: 2px;
+  font-size: 10px; font-weight: 500;
+}
+
+/* ── CONTENT AREA ── */
+.content-wrapper {
+  max-width: 800px; margin: 0 auto; padding: 0 32px;
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 40px;
+  align-items: start;
+  padding-top: 40px;
+  padding-bottom: 80px;
+}
+
+/* ── ARTICLE BODY ── */
+.article-body {
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  border-radius: 4px;
+  padding: 40px;
+  min-height: 400px;
+}
+
+/* Loading state */
+.loading {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: 60px 20px; color: var(--text-tertiary);
+}
+.loading-spinner {
+  width: 28px; height: 28px;
+  border: 2px solid var(--stroke);
+  border-top-color: var(--ms-blue);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Markdown styles */
+.article-body h1 { display: none; }
+
+.article-body h2 {
+  font-size: 1.25rem; font-weight: 700;
+  color: var(--text-primary);
+  margin: 2.5rem 0 1rem;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ms-blue);
+}
+.article-body h2:first-child { margin-top: 0; }
+
+.article-body h3 {
+  font-size: 1.05rem; font-weight: 600;
+  color: var(--text-primary);
+  margin: 1.8rem 0 0.6rem;
+}
+
+.article-body h4 {
+  font-size: 0.95rem; font-weight: 600;
+  color: var(--ms-blue);
+  margin: 1.4rem 0 0.5rem;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+.article-body p {
+  font-size: 14px; line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.article-body a { color: var(--ms-blue); }
+.article-body a:hover { text-decoration: underline; }
+
+.article-body strong { color: var(--text-primary); font-weight: 600; }
+
+.article-body ul, .article-body ol {
+  padding-left: 1.5rem; margin-bottom: 1rem;
+}
+.article-body li {
+  font-size: 14px; line-height: 1.75;
+  color: var(--text-secondary); margin-bottom: 4px;
+}
+.article-body li::marker { color: var(--ms-blue); }
+
+.article-body blockquote {
+  border-left: 3px solid var(--ms-blue);
+  background: #f0f6ff;
+  padding: 12px 16px;
+  margin: 1.5rem 0;
+  border-radius: 0 4px 4px 0;
+}
+.article-body blockquote p {
+  margin: 0; font-style: italic;
+  color: var(--ms-blue-dark); font-size: 14px;
+}
+
+.article-body pre {
+  background: var(--code-bg);
+  border-radius: 4px;
+  padding: 20px;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  position: relative;
+  border: 1px solid #333;
+}
+.article-body pre::before {
+  content: attr(data-lang);
+  position: absolute; top: 8px; right: 12px;
+  font-size: 10px; font-weight: 600;
+  color: #666; text-transform: uppercase; letter-spacing: 0.08em;
+}
+.article-body code {
+  font-family: 'Cascadia Code', 'Consolas', 'Fira Code', monospace;
+  font-size: 13px; color: var(--code-text);
+  background: transparent;
+}
+.article-body :not(pre) > code {
+  background: #f3f2f1;
+  color: #d83b01;
+  padding: 1px 5px; border-radius: 2px;
+  font-size: 12px;
+  border: 1px solid var(--stroke);
+}
+
+.article-body table {
+  width: 100%; border-collapse: collapse;
+  margin: 1.5rem 0; font-size: 13px;
+}
+.article-body th {
+  background: var(--ms-blue); color: white;
+  padding: 8px 12px; text-align: left;
+  font-weight: 600; font-size: 12px;
+}
+.article-body td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--stroke);
+  color: var(--text-secondary);
+}
+.article-body tr:nth-child(even) td { background: var(--bg); }
+
+.article-body hr {
+  border: none; border-top: 1px solid var(--stroke);
+  margin: 2rem 0;
+}
+
+/* ── SIDEBAR ── */
+.sidebar { position: sticky; top: 72px; display: flex; flex-direction: column; gap: 16px; }
+
+.sidebar-card {
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  border-radius: 4px;
+  padding: 16px;
+}
+.sidebar-card-title {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--text-tertiary); margin-bottom: 12px;
+}
+
+/* TOC */
+.toc-list { list-style: none; }
+.toc-item { margin-bottom: 4px; }
+.toc-link {
+  font-size: 12px; color: var(--text-secondary);
+  text-decoration: none; display: block;
+  padding: 3px 8px; border-radius: 2px;
+  border-left: 2px solid transparent;
+  transition: all 0.15s;
+  line-height: 1.4;
+}
+.toc-link:hover { color: var(--ms-blue); background: #f0f6ff; border-left-color: var(--ms-blue); }
+.toc-link.active { color: var(--ms-blue); font-weight: 600; border-left-color: var(--ms-blue); background: #f0f6ff; }
+.toc-item.h3 .toc-link { padding-left: 18px; font-size: 11px; }
+
+/* Author card */
+.author-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, #0078d4, #00b7c3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 700; color: #fff;
+  margin-bottom: 10px;
+}
+.author-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.author-role { font-size: 11px; color: var(--text-secondary); line-height: 1.4; margin-bottom: 10px; }
+.author-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 600; color: var(--ms-blue);
+  text-decoration: none;
+}
+.author-link:hover { text-decoration: underline; }
+
+/* Share card */
+.share-buttons { display: flex; gap: 8px; }
+.share-btn {
+  flex: 1; padding: 7px;
+  border: 1px solid var(--stroke); border-radius: 2px;
+  font-size: 11px; font-weight: 600;
+  background: var(--surface); color: var(--text-secondary);
+  cursor: pointer; transition: all 0.15s;
+  text-align: center;
+}
+.share-btn:hover { background: var(--ms-blue); color: white; border-color: var(--ms-blue); }
+
+/* ── RELATED ── */
+.related-section {
+  max-width: 800px; margin: 0 auto 60px; padding: 0 32px;
+}
+.related-title {
+  font-size: 14px; font-weight: 700; margin-bottom: 14px;
+  color: var(--text-primary);
+  display: flex; align-items: center; gap: 8px;
+}
+.related-title::before {
+  content: ''; display: block;
+  width: 16px; height: 2px; background: var(--ms-blue);
+}
+.related-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 12px;
+}
+.related-card {
+  background: var(--surface);
+  border: 1px solid var(--stroke); border-radius: 4px;
+  padding: 14px; text-decoration: none;
+  display: flex; flex-direction: column; gap: 6px;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.related-card:hover { box-shadow: 0 4px 16px rgba(0,120,212,0.1); transform: translateY(-2px); }
+.related-cat {
+  font-size: 10px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--ms-blue);
+}
+.related-name {
+  font-size: 12px; font-weight: 600; color: var(--text-primary);
+  line-height: 1.4;
+}
+.related-time { font-size: 11px; color: var(--text-tertiary); }
+
+/* ── FOOTER ── */
+footer {
+  background: #201f1e; color: rgba(255,255,255,0.5);
+  padding: 20px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-brand { display: flex; align-items: center; gap: 8px; }
+.footer-brand span { font-size: 12px; color: rgba(255,255,255,0.7); font-weight: 600; }
+.footer-copy { font-size: 11px; }
+.footer-link { font-size: 11px; color: rgba(255,255,255,0.4); text-decoration: none; }
+.footer-link:hover { color: var(--ms-blue-light); }
+
+/* Error state */
+.error-state {
+  text-align: center; padding: 60px 20px;
+  color: var(--text-secondary);
+}
+.error-state h2 { font-size: 1.1rem; margin-bottom: 8px; color: var(--text-primary); }
+.error-state a { color: var(--ms-blue); }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a class="topbar-logo" href="../index.html">
+    <div class="ms-sq"><span class="sq1"></span><span class="sq2"></span><span class="sq3"></span><span class="sq4"></span></div>
+    <span class="topbar-brand">Steven <em>Petit</em></span>
+  </a>
+  <span class="topbar-sep">›</span>
+  <span class="topbar-breadcrumb"><a href="index.html">Blog</a> › <span id="breadcrumb-title">Article</span></span>
+  <a href="index.html" class="back-btn">← Retour au blog</a>
+</div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="article-hero" id="article-hero">
+    <div class="hero-inner">
+      <div class="article-category" id="article-category">Chargement...</div>
+      <h1 class="article-title" id="article-title">Chargement de l'article...</h1>
+      <div class="article-meta">
+        <span class="article-meta-item">📅 <span id="article-date">—</span></span>
+        <span class="meta-dot"></span>
+        <span class="article-meta-item">⏱ <span id="article-readtime">—</span> min de lecture</span>
+        <span class="meta-dot"></span>
+        <span class="article-meta-item">✍️ <span id="article-author">Steven Petit</span></span>
+      </div>
+      <div class="article-tags" id="article-tags"></div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content-wrapper">
+    <!-- Article body -->
+    <main class="article-body" id="article-body">
+      <div class="loading">
+        <div class="loading-spinner"></div>
+        <span>Chargement de l'article...</span>
+      </div>
+    </main>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <!-- TOC -->
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Table des matières</div>
+        <ul class="toc-list" id="toc-list">
+          <li class="toc-item"><span style="font-size:12px;color:var(--text-tertiary)">Chargement...</span></li>
+        </ul>
+      </div>
+
+      <!-- Author -->
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Auteur</div>
+        <div class="author-avatar">SP</div>
+        <div class="author-name">Steven Petit</div>
+        <div class="author-role">Architecte Modern Work & Sécurité<br>Expert Microsoft 365 & Azure</div>
+        <a href="https://linkedin.com/in/steven-petit" target="_blank" class="author-link">💼 Suivre sur LinkedIn →</a>
+      </div>
+
+      <!-- Share -->
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Partager</div>
+        <div class="share-buttons">
+          <button class="share-btn" onclick="shareLinkedIn()">LinkedIn</button>
+          <button class="share-btn" onclick="copyLink()">Copier le lien</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- RELATED POSTS -->
+  <div class="related-section">
+    <div class="related-title">Articles similaires</div>
+    <div class="related-grid" id="related-grid">
+      <!-- filled by JS -->
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="ms-sq"><span class="sq1"></span><span class="sq2"></span><span class="sq3"></span><span class="sq4"></span></div>
+    <span>Steven Petit</span>
+  </div>
+  <span class="footer-copy">© 2025 Steven Petit — Architecte Modern Work & Sécurité</span>
+  <a href="../index.html" class="footer-link">← Retour au site</a>
+</footer>
+
+<script>
+// ── Helpers
+function getParam(key) {
+  return new URLSearchParams(window.location.search).get(key);
+}
+
+function formatDate(str) {
+  return new Date(str).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function parseFrontmatter(text) {
+  const match = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!match) return { meta: {}, content: text };
+  const meta = {};
+  match[1].split('\n').forEach(line => {
+    const [k, ...v] = line.split(':');
+    if (k) {
+      let val = v.join(':').trim();
+      if (val.startsWith('[')) {
+        val = val.replace(/[\[\]]/g,'').split(',').map(s => s.trim().replace(/^["']|["']$/g,''));
+      } else if (val === 'true') val = true;
+      else if (val === 'false') val = false;
+      else if (!isNaN(val) && val !== '') val = Number(val);
+      meta[k.trim()] = val;
+    }
+  });
+  return { meta, content: match[2] };
+}
+
+// ── Banner color per category
+const bannerMap = {
+  'Sécurité': 'linear-gradient(135deg,#1b1b3a 0%,#6264a7 100%)',
+  'Azure': 'linear-gradient(135deg,#062b5b 0%,#0078d4 100%)',
+  'Microsoft 365': 'linear-gradient(135deg,#063a5c 0%,#00b7c3 100%)',
+  'Intune': 'linear-gradient(135deg,#003d6b 0%,#2899f5 100%)',
+  'Data & Analytics': 'linear-gradient(135deg,#3b0070 0%,#8661c5 100%)',
+};
+
+// ── Build Table of Contents from rendered HTML
+function buildTOC(container) {
+  const headings = container.querySelectorAll('h2, h3');
+  const toc = document.getElementById('toc-list');
+  toc.innerHTML = '';
+
+  if (headings.length === 0) {
+    toc.innerHTML = '<li><span style="font-size:12px;color:var(--text-tertiary)">Aucune section</span></li>';
+    return;
+  }
+
+  headings.forEach((h, i) => {
+    const id = 'section-' + i;
+    h.id = id;
+    const li = document.createElement('li');
+    li.className = 'toc-item ' + h.tagName.toLowerCase();
+    li.innerHTML = `<a class="toc-link" href="#${id}">${h.textContent}</a>`;
+    toc.appendChild(li);
+  });
+
+  // Active TOC on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const link = toc.querySelector(`a[href="#${e.target.id}"]`);
+      if (link) link.classList.toggle('active', e.isIntersecting);
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  headings.forEach(h => observer.observe(h));
+}
+
+// ── Syntax highlight language labels on <pre> blocks
+function labelCodeBlocks(container) {
+  container.querySelectorAll('pre code').forEach(code => {
+    const pre = code.parentElement;
+    const cls = [...code.classList].find(c => c.startsWith('language-'));
+    if (cls) pre.setAttribute('data-lang', cls.replace('language-', ''));
+  });
+}
+
+// ── Load article
+async function loadArticle() {
+  const slug = getParam('slug');
+  if (!slug) { showError('Aucun article spécifié.'); return; }
+
+  try {
+    // Load posts index
+    const idxRes = await fetch('posts.json');
+    if (!idxRes.ok) throw new Error('index');
+    const posts = await idxRes.json();
+    const meta = posts.find(p => p.slug === slug);
+    if (!meta) { showError(`Article "${slug}" introuvable.`); return; }
+
+    // Update hero
+    document.title = meta.title + ' — Steven Petit';
+    document.getElementById('breadcrumb-title').textContent = meta.title;
+    document.getElementById('article-category').textContent = meta.category;
+    document.getElementById('article-title').textContent = meta.title;
+    document.getElementById('article-date').textContent = formatDate(meta.date);
+    document.getElementById('article-readtime').textContent = meta.readtime;
+    document.getElementById('article-author').textContent = meta.author;
+
+    const hero = document.getElementById('article-hero');
+    if (bannerMap[meta.category]) hero.style.background = bannerMap[meta.category];
+
+    // Tags
+    const tagsEl = document.getElementById('article-tags');
+    (meta.tags || []).forEach(t => {
+      const s = document.createElement('span');
+      s.className = 'article-tag';
+      s.textContent = t;
+      tagsEl.appendChild(s);
+    });
+
+    // Load markdown
+    const mdRes = await fetch('posts/' + slug + '.md');
+    let markdown;
+    if (mdRes.ok) {
+      const raw = await mdRes.text();
+      const parsed = parseFrontmatter(raw);
+      markdown = parsed.content;
+    } else {
+      // Fallback: use excerpt as placeholder
+      markdown = `## ${meta.title}\n\n${meta.excerpt}\n\n> Cet article est en cours de rédaction. Revenez bientôt !`;
+    }
+
+    // Render markdown
+    const body = document.getElementById('article-body');
+    body.innerHTML = marked.parse(markdown);
+
+    // Post-processing
+    buildTOC(body);
+    labelCodeBlocks(body);
+
+    // Related posts
+    loadRelated(posts, slug, meta.category);
+
+  } catch (e) {
+    showError('Impossible de charger l\'article. ' + e.message);
+  }
+}
+
+function loadRelated(posts, currentSlug, category) {
+  const grid = document.getElementById('related-grid');
+  const related = posts
+    .filter(p => p.slug !== currentSlug)
+    .sort((a, b) => (a.category === category ? -1 : 1))
+    .slice(0, 3);
+
+  grid.innerHTML = related.map(p => `
+    <a class="related-card" href="article.html?slug=${p.slug}">
+      <div class="related-cat">${p.category}</div>
+      <div class="related-name">${p.title}</div>
+      <div class="related-time">⏱ ${p.readtime} min · ${formatDate(p.date)}</div>
+    </a>
+  `).join('');
+}
+
+function showError(msg) {
+  document.getElementById('article-body').innerHTML = `
+    <div class="error-state">
+      <h2>Article introuvable</h2>
+      <p>${msg}</p>
+      <p style="margin-top:12px"><a href="index.html">← Retour au blog</a></p>
+    </div>`;
+  document.getElementById('toc-list').innerHTML = '';
+}
+
+// ── Share
+function shareLinkedIn() {
+  window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href), '_blank');
+}
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    const btn = document.querySelector('.share-btn:last-child');
+    btn.textContent = '✓ Copié !';
+    setTimeout(() => btn.textContent = 'Copier le lien', 2000);
+  });
+}
+
+loadArticle();
+</script>
+</body>
+</html>
